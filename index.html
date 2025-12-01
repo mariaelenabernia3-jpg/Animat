@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animat | Convención Matanzas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navegación -->
+    <header id="inicio">
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="logo.jpg" alt="Logo Animat" class="logo">
+                <span class="logo-text">ANIMAT</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li class="nav-item"><a href="#fechas" class="nav-link">Fecha</a></li>
+                <li class="nav-item"><a href="#actividades" class="nav-link">Actividades</a></li>
+            </ul>
+
+            <!-- Sección de Usuario -->
+            <div class="auth-buttons">
+                <button id="btnLoginBtn" class="btn-login">
+                    <i class="fa-solid fa-user"></i> Acceder
+                </button>
+                <div id="userDisplay" class="user-display hidden">
+                    <span id="userNameDisplay">Hola, Otaku</span>
+                    <button id="btnLogout" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+            </div>
+
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MODAL LOGIN/REGISTRO -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="loginFormContainer">
+                <h2>Bienvenido</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="text" id="loginUser" placeholder="Usuario" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="loginPass" placeholder="Contraseña" required>
+                    </div>
+                    <button type="submit" class="auth-btn-submit">Entrar</button>
+                    <p class="switch-text">¿No tienes cuenta? <a href="#" id="showRegister">Regístrate</a></p>
+                </form>
+            </div>
+            <div id="registerFormContainer" class="hidden">
+                <h2>Únete a Animat</h2>
+                <form id="registerForm">
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="regUser" placeholder="Usuario" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="regPass" placeholder="Contraseña" required>
+                    </div>
+                    <button type="submit" class="auth-btn-submit btn-register">Crear Cuenta</button>
+                    <p class="switch-text">¿Ya tienes cuenta? <a href="#" id="showLogin">Inicia sesión</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="anime-title">ANIMAT MATANZAS</h1>
+            <p class="subtitle">La convención otaku de la ciudad</p>
+            <div class="hero-tags">
+                <span>#Anime</span> <span>#Cosplay</span> <span>#Gaming</span>
+            </div>
+            <a href="#fechas" class="cta-button">VER CARTELERA</a>
+        </div>
+    </section>
+
+    <!-- Sección FECHAS -->
+    <section id="fechas" class="dates-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>📢 Próximo Encuentro</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="flyer-container">
+                <img src="fecha.jpg" alt="Cartel de la próxima fecha" class="flyer-img">
+            </div>
+        </div>
+    </section>
+
+   <!-- Sección Actividades -->
+    <section id="actividades" class="activities-section section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Zona de Diversión</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="activities-grid">
+                
+                <!-- 1. BAILE (Ahora es botón) -->
+                <div class="activity-item clickable-card" id="btnBaile">
+                    <span class="icon">💃</span>
+                    <h4>K-Pop & Baile</h4>
+                    <p>Presentaciones y Random Play</p>
+                    <span class="click-hint"><i class="fa-solid fa-image"></i> Ver Foto</span>
+                </div>
+
+                <!-- 2. GAMING (Texto normal) -->
+                <div class="activity-item">
+                    <span class="icon">🎮</span>
+                    <h4>Torneos Gaming</h4>
+                    <p>Juegos variados</p>
+                </div>
+                
+                <!-- 3. COSPLAY (Botón existente) -->
+                <div class="activity-item clickable-card" id="btnCosplay">
+                    <span class="icon">👘</span>
+                    <h4>Pasarela Cosplay</h4>
+                    <p>Desfile de personajes</p>
+                    <span class="click-hint"><i class="fa-solid fa-camera"></i> Ver Galería</span>
+                </div>
+
+                <!-- 4. TIENDAS (Nuevo botón) -->
+                <div class="activity-item clickable-card" id="btnTienda">
+                    <span class="icon">🛍️</span>
+                    <h4>Tiendas / Stands</h4>
+                    <p>Merch, figuras y arte</p>
+                    <span class="click-hint"><i class="fa-solid fa-store"></i> Ver Productos</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <h3>ANIMAT</h3>
+            </div>
+            <div class="socials">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">WhatsApp</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Proyecto Animat Matanzas.</p>
+        </div>
+    </footer>
+
+    <!-- NUEVO: MODAL DE GALERÍA -->
+    <div id="galleryModal" class="gallery-overlay hidden">
+        <span class="close-gallery">&times;</span>
+        <div class="gallery-content">
+            <img id="galleryImage" src="" alt="Cosplay Galería">
+            <div class="gallery-controls">
+                <button id="prevBtn" class="nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                <button id="nextBtn" class="nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
